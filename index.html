@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dbe5ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1b26" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skijanje">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" sizes="192x192" href="icon.png">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Popis za skijanje</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f6;--card:#fff;--ink:#13283a;--soft:#536777;--line:#d5dfe6;--accent:#c62f2b;--accent-ink:#fff;--ridge:#c3d3de;--ridge2:#dbe5ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b26;--card:#182836;--ink:#e9f0f5;--soft:#9db0be;--line:#2b3e4e;--accent:#ff8078;--accent-ink:#2a0806;--ridge:#24394a;--ridge2:#1a2c3a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;padding-top:env(safe-area-inset-top);-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+li label:active,li .del:active{background:var(--line)}
+button:active{opacity:.75}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hill{display:block;width:100%;height:64px}
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:12px 0 6px;text-wrap:balance}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--soft);min-height:44px}
+.link{min-height:44px;background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+form.add{position:sticky;top:env(safe-area-inset-top);z-index:1;background:var(--bg);margin:0 -8px;padding:8px;display:flex;gap:8px;align-items:flex-end}
+textarea,input{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{resize:none;height:50px;max-height:240px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:0 18px;min-height:50px;font-weight:650;white-space:nowrap}
+.hint{font-size:.85rem;color:var(--soft);margin:0 2px 18px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li label{flex:1;min-width:0;display:flex;gap:14px;align-items:center;padding:11px 4px 11px 14px;cursor:pointer}
+li input{appearance:none;flex:none;width:26px;height:26px;padding:0;margin:0;border:2px solid var(--soft);border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}
+li input:checked{background:var(--accent);border-color:var(--accent)}
+li input:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.body{min-width:0}
+.t{overflow-wrap:anywhere}
+.who{display:block;font-size:.82rem;color:var(--soft);overflow-wrap:anywhere}
+.done .t{text-decoration:line-through;color:var(--soft)}
+.del{flex:none;width:48px;height:48px;background:none;border:0;color:var(--soft);font-size:1.5rem;line-height:1}
+.empty{text-align:center;color:var(--soft);padding:28px 12px}
+.note{background:var(--card);border-left:4px solid var(--accent);padding:10px 14px;margin:0 0 16px;font-size:.92rem}
+.start{max-width:420px;margin:24px auto}
+.start label{display:block;margin:20px 0 8px;font-weight:600}
+.start .btn{width:100%;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2;transform:translateX(-50%);display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--bg);padding:6px 18px;min-height:48px;border-radius:10px;width:max-content;max-width:calc(100vw - 32px)}
+.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;padding:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="hill" viewBox="0 0 1200 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="var(--ridge2)" d="M0 84V58L160 22l110 34L430 8l150 50 130-34 160 38L1010 14l190 44v26z"/>
+<path fill="var(--ridge)" d="M0 84V74l220-30 140 26 190-38 170 40 180-30 300 32v10z"/></svg>
+<main>
+<section id="start" class="start" hidden>
+  <h1>Popis za skijanje</h1>
+  <form id="nameForm">
+    <label for="name">Kako se zoveš?</label>
+    <input id="name" maxlength="30" autocomplete="given-name" required>
+    <button class="btn">Otvori popis</button>
+  </form>
+</section>
+<section id="none" class="start" hidden>
+  <h1>Popis za skijanje</h1>
+  <p>U ovom linku nema popisa. Ako ti ga je netko poslao, otvori cijeli link iz poruke.</p>
+  <button class="btn" id="create">Napravi novi popis</button>
+</section>
+<section id="app" hidden>
+  <h1>Popis za skijanje</h1>
+  <div class="top"><span id="count" aria-live="polite">Učitavam…</span><button class="link" id="share">Podijeli link</button></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p class="note" id="note" role="status" hidden></p>
+  <form class="add" id="addForm">
+    <textarea id="text" rows="1" aria-label="Nova stavka" placeholder="Što još trebamo?" enterkeyhint="done"></textarea>
+    <button class="btn">Dodaj</button>
+  </form>
+  <p class="hint">Možeš zalijepiti i cijeli popis, svaki red postaje jedna stavka.</p>
+  <ul id="list"></ul>
+  <p class="empty" id="empty" hidden>Popis je prazan. Dodaj prvu stvar.</p>
+  <p class="top"><span>Pišeš kao <b id="me"></b></span><button class="link" id="rename">Promijeni ime</button></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span></span><button hidden>Vrati</button></div>
+<script>
+// Adresa Firebase Realtime baze, npr. "https://ime-projekta-default-rtdb.europe-west1.firebasedatabase.app"
+// Dok je prazno, popis se sprema samo u ovom pregledniku.
+const DB_URL = "";
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch { return null } },
+  set(k,v){ try { localStorage.setItem(k,v) } catch {} }
+};
+const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => (b % 36).toString(36)).join("");
+let me = store.get("ski-ime") || "", listId = "", items = {}, loaded = false, source, toastTimer;
+
+/* ---------- spremanje ---------- */
+const base = () => `${DB_URL.replace(/\/+$/, "")}/lists/${listId}/items`;
+const localKey = () => "ski-popis-" + listId;
+
+// changes: { id: cijela stavka | null (brisanje) }
+async function send(method, path, body){
+  if (!DB_URL) { store.set(localKey(), JSON.stringify(items)); return }
+  const r = await fetch(base() + path + ".json", { method, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+}
+async function change(ids, apply, method, path, body){
+  const before = Object.fromEntries(ids.map(id => [id, items[id]]));
+  apply(); render();
+  try { await send(method, path, body); return true }
+  catch (e) {
+    for (const id of ids) { if (before[id]) items[id] = before[id]; else delete items[id] }
+    render(); toast("Nije spremljeno. Provjeri internet i probaj opet."); return false;
+  }
+}
+function onEvent(patch, e){
+  const { path, data } = JSON.parse(e.data);
+  const [id, field] = path.split("/").filter(Boolean);
+  const set = (o, k, v) => { if (v === null) delete o[k]; else o[k] = v };
+  if (!id) {
+    if (patch) for (const k in data) set(items, k, data[k]); else items = data || {};
+  } else if (field) { if (items[id]) set(items[id], field, data) }
+  else if (patch) { items[id] = { ...items[id] }; for (const k in data) set(items[id], k, data[k]) }
+  else set(items, id, data);
+  loaded = true; note(""); render();
+}
+function connect(){
+  if (source) source.close();
+  if (!DB_URL) {
+    try { items = JSON.parse(store.get(localKey())) || {} } catch {}
+    loaded = true; note("Probna verzija: popis vidiš samo ti, na ovom uređaju."); return render();
+  }
+  const s = source = new EventSource(base() + ".json");
+  s.addEventListener("put", e => onEvent(false, e));
+  s.addEventListener("patch", e => onEvent(true, e));
+  s.addEventListener("cancel", () => { s.close(); note("Baza je odbila pristup popisu.") });
+  s.onerror = () => {
+    note("Nema veze s popisom. Pokušavam ponovno…");
+    if (s.readyState === 2) setTimeout(() => { if (source === s) connect() }, 5000);
+  };
+}
+
+/* ---------- prikaz ---------- */
+function note(t){ $("note").textContent = t; $("note").hidden = !t }
+function toast(t, undo){
+  const [span, btn] = $("toast").children;
+  span.textContent = t; btn.hidden = !undo;
+  btn.onclick = () => { $("toast").hidden = true; undo() };
+  $("toast").hidden = false; clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").hidden = true, 6000);
+}
+function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+function render(){
+  const all = Object.entries(items).filter(([, i]) => i && i.text)
+    .sort(([a, x], [b, y]) => !!x.done - !!y.done || x.at - y.at || (a < b ? -1 : 1));
+  const done = all.filter(([, i]) => i.done).length;
+  const focused = document.activeElement?.dataset?.key;
+  $("list").replaceChildren(...all.map(([id, i]) => {
+    const li = el("li", i.done ? "done" : ""), label = el("label"), box = el("input"), body = el("span", "body"), del = el("button", "del", "×");
+    box.type = "checkbox"; box.checked = !!i.done; box.dataset.key = "c" + id; box.onchange = () => toggle(id);
+    body.append(el("span", "t", i.text), el("span", "who", i.by + (i.done && i.doneBy ? ` · spremno: ${i.doneBy}` : "")));
+    del.dataset.key = "d" + id; del.setAttribute("aria-label", "Obriši: " + i.text); del.onclick = () => remove(id);
+    label.append(box, body); li.append(label, del); return li;
+  }));
+  if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  $("count").textContent = loaded ? `Spremno ${done} od ${all.length}` : "Učitavam…";
+  $("prog").style.width = all.length ? done / all.length * 100 + "%" : 0;
+  $("empty").hidden = !loaded || all.length > 0;
+  $("list").hidden = !all.length;
+}
+
+/* ---------- radnje ---------- */
+function toggle(id){
+  const done = !items[id].done, next = { ...items[id], done };
+  if (done) next.doneBy = me; else delete next.doneBy;
+  change([id], () => items[id] = next, "PATCH", "/" + id, { done, doneBy: done ? me : null });
+}
+function remove(id){
+  const old = items[id];
+  change([id], () => delete items[id], "DELETE", "/" + id).then(ok => ok &&
+    toast("Obrisano: " + (old.text.length > 30 ? old.text.slice(0, 29) + "…" : old.text),
+      () => change([id], () => items[id] = old, "PUT", "/" + id, old)));
+}
+$("addForm").onsubmit = async e => {
+  e.preventDefault();
+  const raw = $("text").value, now = Date.now(), add = {};
+  raw.split("\n").map(l => l.replace(/^\s*(?:[-*•–]|\d+[.)])\s+/, "").trim().slice(0, 200)).filter(Boolean)
+    .forEach((text, n) => add[(now + n).toString(36) + rnd(6)] = { text, by: me, at: now + n, done: false });
+  if (!Object.keys(add).length) return;
+  $("text").value = ""; grow(); $("text").focus();
+  const ok = await change(Object.keys(add), () => Object.assign(items, add), "PATCH", "", add);
+  if (!ok && !$("text").value) { $("text").value = raw; grow() }
+};
+const grow = () => { const t = $("text"); t.style.height = ""; if (t.value) t.style.height = Math.max(50, t.scrollHeight + 2) + "px" };
+$("text").oninput = grow;
+$("text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("addForm").requestSubmit() } };
+$("share").onclick = async () => {
+  const url = location.href;
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) return navigator.share({ title: document.title, url }).catch(() => {});
+  try { await navigator.clipboard.writeText(url); toast("Link je kopiran.") } catch { prompt("Kopiraj link:", url) }
+};
+$("nameForm").onsubmit = e => { e.preventDefault(); const v = $("name").value.trim(); if (!v) return; me = v; store.set("ski-ime", v); start() };
+$("rename").onclick = () => { $("name").value = me; show("start"); $("name").select() };
+$("create").onclick = () => { location.hash = rnd(22) };
+window.onhashchange = start;
+
+function show(id){ for (const s of ["start", "none", "app"]) $(s).hidden = s !== id }
+let current;
+function start(){
+  const h = location.hash.slice(1);
+  if (/^[a-z0-9]{16,40}$/.test(h)) listId = h;
+  else {
+    const last = store.get("ski-zadnji");
+    if (!h && last) { history.replaceState(null, "", "#" + last); listId = last } else return show("none");
+  }
+  if (!me) { show("start"); return $("name").focus() }
+  store.set("ski-zadnji", listId); $("me").textContent = me; show("app");
+  if (current !== listId) { current = listId; items = {}; loaded = false; render(); connect() }
+}
+start();
+// Mobitel u pozadini prekine vezu: pri povratku se spoji ponovno i povuci svježe stanje.
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (DB_URL && current && Date.now() - hiddenAt > 3000) connect();
+});
+window.addEventListener("online", () => { if (DB_URL && current) connect() });
+</script>
+</body>
+</html>
